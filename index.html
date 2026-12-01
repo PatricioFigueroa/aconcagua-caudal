@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pronósticos históricos del caudal del río Aconcagua en Chacabuquito.">
+    <title>Caudal del Aconcagua</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.css">
+  </head>
+  <body>
+    <div id="tablero"><p>Preparando el tablero de caudal del Aconcagua…</p></div>
+    <noscript>Activa JavaScript para cargar el tablero interactivo.</noscript>
+    <script type="module">
+      const target = document.getElementById("tablero");
+      const paths = ["app.py", "forecasting.py", "data/caudal.csv", "data/pronosticos.csv"];
+      try {
+        const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.js");
+        mount({
+          entrypoint: "app.py",
+          requirements: ["pandas", "plotly>=6,<7"],
+          files: Object.fromEntries(paths.map(path => [path, { url: new URL(path, document.baseURI).href }])),
+          streamlitConfig: {
+            "client.toolbarMode": "viewer",
+            "theme.base": "light",
+            "theme.primaryColor": "#007f73",
+            "theme.backgroundColor": "#f8fbfa",
+            "theme.secondaryBackgroundColor": "#e8f2ef",
+            "theme.textColor": "#142e32",
+          },
+        }, target);
+      } catch (error) {
+        target.textContent = "No se pudo cargar el tablero. Recarga la página para volver a intentarlo.";
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

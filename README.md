@@ -15,6 +15,8 @@ python -m streamlit run app.py
 
 El tablero lee los resultados incluidos en `data/`. Funciona sin PyTorch, GPU, credenciales o descarga de pesos.
 
+GitHub Pages sirve `index.html`. La demo carga el mismo tablero en el navegador con Stlite y los CSV incluidos en el repositorio. La primera carga descarga el entorno de Python del navegador.
+
 ## Evaluación histórica
 
 - **Modelo entrenado** aprende directamente el cambio de caudal desde la última medición para cada día futuro. Usa gradient boosting con pérdida absoluta, rezagos, cambios y estadísticas de ventanas pasadas, y estacionalidad anual. Se eligió la configuración comparando errores de trayectoria en 76 cortes de 2012–2014, con modelos ajustados antes de 2012. El modelo final se ajustó con observaciones anteriores a 2015. Para plazos superiores a 14 días, incorpora el caudal de 365 días antes de la fecha pronosticada, que ya se conocía al corte incluso para el plazo más largo.
