@@ -1,0 +1,3 @@
+-r requirements.txt
+scikit-learn>=1.6,<2
+timesfm[torch]==2.0.2
