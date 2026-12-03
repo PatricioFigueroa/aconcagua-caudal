@@ -40,7 +40,7 @@ A 7 y 14 días se evaluaron 83 cortes, del 1 de enero de 2015 al 22 de febrero d
 | Gradient boosting original | 4,901 | 5,205 | 5,543 |
 | TimesFM 2.5 | 4,979 | 5,411 | 6,343 |
 
-El modelo entrenado redujo el MAE de trayectoria un 12,8 % frente a TimesFM en los 83 cortes. En el corte del 14 de diciembre de 2017, al día 14 pronosticó 40,98 m³/s y la observación fue 34,22 m³/s. En el corte del 8 de febrero de 2018, al día 7 pronosticó 19,90 m³/s y la observación fue 25,08 m³/s. Ambos ejemplos muestran que siguen existiendo errores relevantes.
+El modelo entrenado redujo el MAE de trayectoria un 12,8 % frente a TimesFM en los 83 cortes (intervalo de 95 % por bootstrap pareado por corte: 2,4 % a 21,8 %). Los cortes se solapan (uno cada 14 días con ventanas de 14 días), por lo que el intervalo es probablemente optimista. En el corte del 14 de diciembre de 2017, al día 14 pronosticó 40,98 m³/s y la observación fue 34,22 m³/s. En el corte del 8 de febrero de 2018, al día 7 pronosticó 19,90 m³/s y la observación fue 25,08 m³/s. Ambos ejemplos muestran que siguen existiendo errores relevantes.
 
 La banda nominal del 80 % de TimesFM cubrió el 81,9 % de las observaciones al día 7 y el 78,3 % al día 14.
 
@@ -63,6 +63,8 @@ python scripts/import_camels.py
 python benchmark.py
 python -m unittest discover -s tests -v
 ```
+
+La versión `timesfm[torch]==2.0.2` es intencional: esa publicación incluye la API de TimesFM 2.5 (`TimesFM_2p5_200M_torch`).
 
 Para reentrenar el modelo local a partir de los datos incluidos, usa `python benchmark.py --solo-local`. La regeneración completa descarga el checkpoint público de TimesFM 2.5 (aprox. 882 MiB). Se puede pasar una carpeta con el checkpoint con `python benchmark.py --checkpoint /ruta/al/modelo`.
 

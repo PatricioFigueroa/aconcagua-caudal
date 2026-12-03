@@ -200,3 +200,22 @@ def coverage(predictions: pd.DataFrame, horizon: int) -> float:
     return float(sample["observado"].between(
         sample["timesfm_p10"], sample["timesfm_p90"]
     ).mean())
+
+
+def bootstrap_improvement(
+    predictions: pd.DataFrame, horizon: int = BASELINE_HORIZON, *,
+    model: str = "modelo_local", reference: str = "timesfm_p50",
+    resamples: int = 5000, level: float = 0.95, seed: int = 0,
+) -> tuple[float, float, float]:
+    """Relative trajectory-MAE improvement of model over reference, with a paired percentile CI by cut."""
+    sample = select_horizon(predictions, horizon)
+    # Every cut has the same number of rows, so the mean of per-cut MAEs is the pooled MAE.
+    errors = sample.assign(
+        model=(sample[model] - sample["observado"]).abs(),
+        reference=(sample[reference] - sample["observado"]).abs(),
+    ).groupby("corte")[["model", "reference"]].mean().to_numpy()
+    picks = np.random.default_rng(seed).integers(0, len(errors), (resamples, len(errors)))
+    means = errors[picks].mean(axis=1)
+    gains = 1 - means[:, 0] / means[:, 1]
+    low, high = np.quantile(gains, [(1 - level) / 2, (1 + level) / 2])
+    return float(1 - errors[:, 0].mean() / errors[:, 1].mean()), float(low), float(high)
